@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Goddess Ultimate ✨</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Prompt:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            /* เปลี่ยนจาก height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Prompt', sans-serif;
+            background: radial-gradient(circle at top, #fff0fb, #e0f7ff, #f3e8ff, #ffe4f5);
+            position: relative;
+            padding: 80px 20px;
+            /* เพิ่มระยะบนล่าง */
+        }
+
+        /* ออร่า */
+        .aura {
+            position: fixed;
+            width: 900px;
+            height: 900px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 192, 255, 0.4), transparent 70%);
+            animation: pulse 6s infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(0.9);
+            }
+
+            to {
+                transform: scale(1.1);
+            }
+        }
+
+        /* วงแหวน */
+        .halo {
+            position: fixed;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 215, 255, 0.5);
+            animation: rotateHalo 25s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotateHalo {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* การ์ด */
+        .card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            padding: 70px 60px;
+            border-radius: 60px;
+            text-align: center;
+            max-width: 650px;
+            box-shadow: 0 0 90px rgba(255, 192, 203, 0.6);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+
+        /* ขอบเรืองแสง */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: -4px;
+            border-radius: 60px;
+            padding: 4px;
+            background: linear-gradient(45deg, #ffd6f9, #ffe8b6, #c084fc, #7dd3fc);
+            -webkit-mask:
+                linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: destination-out;
+            animation: borderGlow 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes borderGlow {
+            from {
+                filter: hue-rotate(0deg);
+            }
+
+            to {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 40px;
+            background: linear-gradient(45deg, #ff9de2, #c084fc, #7dd3fc, #ffd6f9);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 35px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 2;
+            color: #555;
+        }
+
+        .divine {
+            margin-top: 30px;
+            font-size: 32px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ffb6f9;
+            }
+
+            to {
+                text-shadow: 0 0 35px #ffd6f9;
+            }
+        }
+
+        button {
+            margin-top: 35px;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 40px;
+            background: linear-gradient(45deg, #ff9de2, #c084fc, #ffd6f9);
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.4s;
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.6);
+        }
+
+        button:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 45px rgba(255, 182, 255, 0.9);
+        }
+
+        .hidden {
+            display: none;
+            margin-top: 25px;
+            color: #d946ef;
+            font-weight: 600;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ดาว */
+        .star {
+            position: fixed;
+            color: white;
+            animation: twinkle 3s infinite alternate;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            from {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* ลายเซ็น */
+        .signature {
+            margin-top: 40px;
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            background: linear-gradient(45deg, #ff9de2, #c084fc, #7dd3fc);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="aura"></div>
+    <div class="halo"></div>
+
+    <audio id="bgmusic" src="mandown.mp3" loop></audio>
+
+    <div class="card">
+        <h1>👑 To:P'shampoo 👑</h1>
+
+        <p>
+            พวกพี่ ๆ ไปแล้ว น้องเทคเหงาแย่เลย ไม่มีใครให้กวนแล้ว 🥺<br><br>
+            ขอให้โชคดีกับทุกเส้นทางที่พี่เลือกนะคะ <br>
+            ไม่ต้องเสียใจ หรือเสียดายกับอดีตที่ผ่านมา <br>
+            ทุกอย่างที่เกิดขึ้นทำให้พี่เปล่งประกายมากขึ้นเสมอ ✨<br><br>
+            น้องเทคอยากให้พี่แชมพูรักตัวเองเยอะ ๆ <br>
+            ไม่อยากให้พี่ร้องไห้หรือเสียใจกับใครนาน ๆ <br>
+            พี่สวยขนาดนั้น น่ารักขนาดนั้น <br>
+            ไม่ควรต้องมาเจอคนไม่ดีเลยจริง ๆ <br><br>
+            ขอให้พี่เจอคนดี ๆ ในชีวิต <br>
+            และมีคนรักพี่เยอะ ๆ ในรั้วมหาลัยนะคะ 🎓💖<br><br>
+            เพราะพี่สมควรได้รับมัน ✨💐
+        </p>
+
+        <div class="divine">🕊️💞🕊️</div>
+
+        <button onclick="showMessage()">Click it ✨</button>
+
+        <div id="extra" class="hidden">
+            พี่แชมพูคือคนที่ควรได้รับความสุขที่สุดในโลก 🌷<br>
+            วันนี้พี่สวยมากจริง ๆ ค่ะ 👑💖
+        </div>
+
+        <div class="signature">From Nongtake ✨</div>
+    </div>
+
+    <script>
+        const music = document.getElementById("bgmusic");
+
+        document.body.addEventListener("click", function () {
+            music.play().catch(() => { });
+        }, { once: true });
+
+        function showMessage() {
+            document.getElementById("extra").style.display = "block";
+        }
+
+        for (let i = 0; i < 40; i++) {
+            let star = document.createElement("div");
+            star.className = "star";
+            star.innerHTML = "✦";
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+            star.style.fontSize = (10 + Math.random() * 20) + "px";
+            star.style.animationDuration = (2 + Math.random() * 3) + "s";
+            document.body.appendChild(star);
+        }
+    </script>
+
+</body>
+
+</html>
